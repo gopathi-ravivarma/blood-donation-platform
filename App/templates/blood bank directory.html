@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearest Blood Bank</title>
+    <link rel="icon" href="./static/images/logo.jpeg">
+    <style>
+            body 
+            {
+                font-family: Arial, sans-serif;
+            }
+            
+            .container 
+            {
+                width: 80%;
+                margin: 0 auto;
+                padding: 20px;
+            }
+            
+            h1 
+            {
+                text-align: center;
+                color: red;
+            }
+            
+            form 
+            {
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+            }
+            
+            form select, form input, form button {
+                padding: 10px;
+                margin: 5px;
+            }
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            
+            table th, table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            
+            table th {
+                background-color: #f4f4f4;
+                color: #333;
+            }
+            
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Nearest Blood Bank (BB)/Blood Storage Unit (BSU)</h1>
+        <form method="get">
+            <select name="state" id="state">
+                <option value="">Select State</option>
+                <!-- Populate with states -->
+            </select>
+            <select name="district" id="district">
+                <option value="">Select District</option>
+                <!-- Populate with districts -->
+            </select>
+            <input type="text" name="search" placeholder="Blood Bank or Hospital Name">
+            <button type="submit">Search</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Category</th>
+                    <th>Distance (km)</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bank in blood_bank %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ bank.name }}</td>
+                    <td>{{ bank.address }}</td>
+                    <td>{{ bank.phone }}</td>
+                    <td>{{ bank.email }}</td>
+                    <td>{{ bank.category }}</td>
+                    <td>{{ bank.distance }}</td>
+                    <td>{{ bank.bank_type }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">No data available</td>
+                </tr>
+                {% endfor %}    
+            </tbody>
+        </table>
+    </div>
+</body>
+<script>
+    // Add JavaScript if needed for interactivity, like geolocation
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("Page loaded");
+});
+</script>
+</html>

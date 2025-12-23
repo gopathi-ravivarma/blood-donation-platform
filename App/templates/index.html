@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>BLOOD DONATION</title>
+    {% load static %}
+    <!-- <link rel="stylesheet" href=".CSS"> -->
+    <!-- <link rel="stylesheet" href="{% static 'style.css' %}">STYLE -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="icon" href="{% static 'images/logo.jpeg' %}">
+    <link rel="stylesheet" href="./static/styles/index.css"> 
+</head>
+<body>
+<!-- <header></header> -->
+ <header class="header">
+    <div class="logo">
+        <p> BLOOD DONATION PLATFORM</p>
+    </div>
+    <nav class="nav" >
+        <ul class="nav-links">
+            <li>home</li>
+            <li>login</li>
+            <li>services</li>
+            <li>client</li>
+        </ul>
+    </nav>
+ </header>
+<!-- banner  -->
+ <section class=" banner">
+    <div class="details">
+        <p class="text1"><b>DONATE BLOOD</b></p>
+        <P class="text2"> <b>SAVE LIVES</b></P>
+        <P class="desc">Join [ BLOOD BANK] today and become a part of a life-saving movement. Your decision to donate blood is more than an act of kindness—it's a lifeline for those in need |</P>
+        <p> DONATE| SAVE LIVES| MAKE A DIFFERENCE</p>
+        <a href="mailto:22wj8a05ck@gniindia.org"class="button"> Contact Me</a>
+    <!-- </div>
+    <div class="image">
+        <img class="person-img"  src="./blood-donation-icon.webp" alt="">  -->
+    </div>
+ </section>
+ <!-- services -->
+  <section class="services">
+    <h1 class="section-title"> <b>MAY I HELP</b></h1>
+    <div class="section-child">
+        <div class="service" >
+            <i class="fa-solid fa-droplet icon"></i>
+            <h2> BLOOD AVAILABILITY SEARCH</h2>
+            <p>every drop count</p>
+            <p class="service-text"> availability of specific blood types or blood products (e.g., whole blood, plasma, platelets) within blood banks, hospitals, or donor networks</p>
+            <a href="{% url 'blood_bank_view' %}" class="buttons">
+            <button class="service-btn">view more</button></a>
+        </div>
+        <div class="service" >
+            <i class="fa-solid fa-droplet icon"></i>
+            <h2> BLOOD BANK DIRECTORY</h2>
+            <p>every drop count</p>
+            <p class="service-text"> It serves as a resource to help individuals, healthcare providers, and organizations locate blood banks for the purpose of donating or obtaining blood and blood products</p>
+            <a href="{% url 'blood_banks' %}" class="buttons">
+            <button class="service-btn">view more</button></a>
+        </div>
+        <div class="service" >
+            <i class="fa-solid fa-droplet icon"></i>
+            <h2> BLOOD DONATION CAMPS</h2>
+            <p>every drop count</p>
+            <p class="service-text">These camps are typically set up by blood banks, hospitals, non-profit organizations, or governmental agencies to collect blood donations in a community setting</p>
+            <a href="{% url 'camp_schedule' %}" class="buttons">
+            <button class="service-btn">view more</button></a>
+        </div>
+        <div class="service" >
+            <i class="fa-solid fa-droplet icon"></i>
+            <h2> REGISTER VOLUNTARY BLOOD CAMP</h2>
+            <p>Be a saviour</p>
+            <p class="service-text">officially organizing and documenting a blood donation camp where individuals are encouraged to donate blood on a voluntary basis</p>
+            <a href="{% url 'camp_registration' %}" class="buttons">
+            <button class="service-btn">view more</button></a>
+        </div>
+    </div>
+    <div class="blood-compatibility">
+        <h2>Compatible Blood Type Donors</h2>
+        <div class="compatibility-container">
+            <div class="compatibility-card">
+                <h3>Receive From</h3>
+                <p id="receive-from">A+, A-, O+, O-</p>
+            </div>
+            <div class="compatibility-card">
+                <h3>Blood Group</h3>
+                <select id="blood-group" onchange="updateCompatibility()">
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+            <div class="compatibility-card">
+                <h3>Donate To</h3>
+                <p id="donate-to">A+, AB+</p>
+            </div>
+        </div>
+    </div>
+    <script>
+    const bloodCompatibility = {
+        "A+": { receive: ["A+", "A-", "O+", "O-"], donate: ["A+", "AB+"] },
+        "A-": { receive: ["A-", "O-"], donate: ["A+", "A-", "AB+", "AB-"] },
+        "B+": { receive: ["B+", "B-", "O+", "O-"], donate: ["B+", "AB+"] },
+        "B-": { receive: ["B-", "O-"], donate: ["B+", "B-", "AB+", "AB-"] },
+        "AB+": { receive: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"], donate: ["AB+"] },
+        "AB-": { receive: ["A-", "B-", "AB-", "O-"], donate: ["AB+", "AB-"] },
+        "O+": { receive: ["O+", "O-"], donate: ["O+", "A+", "B+", "AB+"] },
+        "O-": { receive: ["O-"], donate: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] }
+    };
+    function updateCompatibility() {
+        const selectedBloodGroup = document.getElementById("blood-group").value;
+        const receiveFrom = bloodCompatibility[selectedBloodGroup].receive.join(", ");
+        const donateTo = bloodCompatibility[selectedBloodGroup].donate.join(", ");
+        document.getElementById("receive-from").textContent = receiveFrom;
+        document.getElementById("donate-to").textContent = donateTo;
+    }
+</script> 
+</body>
+</html>
